@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbleLab — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🧪 <strong>TumbleLab</strong> <span class="tag">physics sandbox</span></div>
+  <div class="stats">
+    <span>Bodies <b id="stat-bodies">0</b></span>
+    <span>FPS <b id="stat-fps">60</b></span>
+  </div>
+  <div class="controls">
+    <button id="pause-btn" title="Space">⏸ Pause</button>
+    <button id="slowmo-btn" title="Slow motion">Slow-mo</button>
+    <button id="sound-btn" title="Toggle sound">🔊 Sound</button>
+    <button id="clear-btn" title="C — remove everything">Clear</button>
+    <button id="reset-btn" title="R — back to the tower">Reset</button>
+    <button id="help-btn" title="How to play">?</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <section>
+      <h2>Tools <span class="keys">1–7</span></h2>
+      <div id="tools" class="tools"></div>
+      <p id="hint" class="hint">Drag bodies around</p>
+    </section>
+    <section>
+      <h2>Material</h2>
+      <div id="materials" class="materials"></div>
+    </section>
+    <section>
+      <h2>World</h2>
+      <label class="slider">Gravity <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"> <span id="gravity-val">1.0×</span></label>
+      <div class="wind">
+        <span>Wind</span>
+        <button id="wind-left">←</button>
+        <button id="wind-none" class="active">calm</button>
+        <button id="wind-right">→</button>
+        <span id="wind-val">calm</span>
+      </div>
+    </section>
+    <section>
+      <h2>Quick builds</h2>
+      <div id="presets" class="presets"></div>
+    </section>
+  </aside>
+
+  <div class="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="help" class="help">
+      <h3>How to play</h3>
+      <ul>
+        <li><b>Grab</b> — drag any body, fling it, stack it.</li>
+        <li><b>Ball / Box / Plank / Wheel</b> — click to drop, drag to throw.</li>
+        <li><b>Bomb</b> — click to detonate. <b>Erase</b> — click a body to remove it.</li>
+        <li><b>Challenges</b> (right) — build a tower to the red line, demolish the crates, or bridge the gap.</li>
+        <li>Keys: <b>1–7</b> tools · <b>Space</b> pause · <b>C</b> clear · <b>R</b> reset.</li>
+        <li>Every body is real physics: weight, bounce and grip depend on its material.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="panel right">
+    <section>
+      <h2>Challenges</h2>
+      <p class="sub">Goals beyond free play — win one for a star.</p>
+      <div id="challenges"></div>
+    </section>
+    <section>
+      <h2>About</h2>
+      <p class="sub">A real 2D rigid-body sandbox: gravity, collisions, stacking, friction, restitution, ropes and explosions — all in vanilla JavaScript, no libraries, no network.</p>
+    </section>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
